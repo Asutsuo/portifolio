@@ -7,6 +7,7 @@
     <link rel="stylesheet" href="style.css" />
     <script src="https://unpkg.com/lucide@latest"></script>
     <script src="app.js" defer></script>
+    <link rel="icon" href="Assets/favicon/favicon portfólio.png" />
   </head>
   <body>
     <header id="header">
@@ -19,6 +20,7 @@
         <a href="#projects">projetos</a>
         <a href="#info">sobre</a>
         <a href="#contacts">contatos</a>
+        <input type="checkbox" name="theme-button" id="theme-toggle" />
       </div>
     </header>
 
@@ -65,7 +67,7 @@
             projeto individual da faculdade.
           </p>
           <div class="tecnology-area">
-            <div class="tecnologys">
+            <div class="tecnologies">
               <div class="tecnology">JavaScript</div>
               <div class="tecnology">HTML</div>
               <div class="tecnology">CSS</div>
@@ -83,7 +85,7 @@
           </div>
           <p>Player de música estilo retro feito em HTML/CSS e JavaScript.</p>
           <div class="tecnology-area">
-            <div class="tecnologys">
+            <div class="tecnologies">
               <div class="tecnology">JavaScript</div>
               <div class="tecnology">HTML</div>
               <div class="tecnology">CSS</div>
@@ -104,7 +106,7 @@
             feitos.
           </p>
           <div class="tecnology-area">
-            <div class="tecnologys">
+            <div class="tecnologies">
               <div class="tecnology">TypeScript</div>
               <div class="tecnology">HTML</div>
               <div class="tecnology">CSS</div>
@@ -123,9 +125,9 @@
           <p class="subtitle">03. SOBRE</p>
           <h1>Sobre <span>mim</span></h1>
           <p class="text">
-            Sou desenvolvedor de software com foco em construir sistemas
-            front-end flúidos e responsivos.Gosto de entender problemas a fundo
-            antes de escrever a primeira linha de código.<br /><br />
+            Sou desenvolvedor Full Stack com foco em construir sistemas flúidos
+            e responsivos. Gosto de entender problemas a fundo antes de escrever
+            a primeira linha de código.<br /><br />
             Tenho experiência em projetos que vão desde portais institucionais à
             aplicações web completas. Contribuo para open-source e gosto de
             aprender continuamente.<br /><br />Quando não estou programando,
@@ -151,10 +153,10 @@
               <p class="subtitle">Python</p>
               <p class="subtitle">63%</p>
             </div>
-          </div>
 
-          <div class="info-percentage-container">
-            <div class="info-percentage-bar bar1"></div>
+            <div class="info-percentage-container">
+              <div class="info-percentage-bar bar1"></div>
+            </div>
           </div>
 
           <div class="info-percentages-area">
@@ -256,35 +258,35 @@
 
           <div class="contacts-social">
             <div class="contact-icon">
-              <i class="icon" data-lucide="mail"></i>
+              <i class="icon mail-icon" data-lucide="mail"></i>
             </div>
             <p>Email</p>
           </div>
         </div>
       </div>
 
-      <div id="contacts-mail-area">
+      <form id="contacts-mail-area">
         <div class="contacts-top-area">
           <input type="text" placeholder="Seu nome" />
           <input type="text" placeholder="seu@email.com" />
         </div>
 
-        <input
-          class="main-input"
-          type="text"
+        <textarea
           placeholder="Descreva seu projeto ou proposta..."
-        />
+          name="area de texto"
+          class="main-input"
+        ></textarea>
 
         <div class="contacts-mail-btn">
           <button>
             Enviar mensagem <i class="icon" data-lucide="move-right"></i>
           </button>
         </div>
-      </div>
+      </form>
     </section>
 
     <footer id="footer">
-      <p>dev.portfolio - 2025</p>
+      <p>dev.portfólio - 2025</p>
       <p>Feito com TypeScript + CSS</p>
     </footer>
   </body>

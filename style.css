@@ -12,6 +12,12 @@
   --cor-destaque: #222222;
   --cor-fundos: #101010;
   --cor-base: #080808;
+  --cor-email: #525252;
+
+  /*CORES RGBA*/
+  --cor-rgba-fraca: rgba(255, 255, 255, 0.2);
+  --cor-rgba-forte: rgba(255, 255, 255, 0.04);
+  --cor-rgba-grid: rgba(255, 255, 255, 0.02);
 
   /*TAMANHO DAS FONTES*/
   --titulo: 2rem;
@@ -31,6 +37,23 @@
   --space-xl: 50px;
 }
 
+[data-theme="light"] {
+  /*CORES*/
+  --cor-principal: #141414;
+  --cor-texto: #5c5c5c;
+  --cor-subtitulos: #9a9a9a;
+  --cor-destaque: #e2e2e2;
+  --cor-fundos: #f5f5f5;
+  --cor-base: #ffffff;
+  --cor-email: #5c5c5c;
+  --cor-header-bg: rgba(255, 255, 255, 0.6);
+
+  /*CORES RGBA*/
+  --cor-rgba-fraca: rgba(0, 0, 0, 0.02);
+  --cor-rgba-forte: rgba(0, 0, 0, 0.06);
+  --cor-rgba-grid: rgba(0, 0, 0, 0.06);
+}
+
 /*FORMATAÇÃO GERAL*/
 * {
   margin: 0;
@@ -38,8 +61,10 @@
   box-sizing: border-box;
   font-weight: var(--fonte-normal);
   font-family: "IBM Plex Mono", monospace;
-
-  transition: all 0.1s;
+  transition:
+    background-color ease 0.2s,
+    border-color ease 0.2s,
+    color ease 0.2s;
 }
 
 html {
@@ -59,6 +84,8 @@ button {
   border: none;
   background-color: var(--cor-fundos);
   color: var(--cor-texto);
+
+  cursor: pointer;
 }
 
 .icon {
@@ -89,11 +116,11 @@ button {
   min-width: 100vw;
   min-height: 60px;
 
-  background-color: rgba(20, 20, 20, 0.4);
+  background-color: var(--cor-rgba-forte);
   backdrop-filter: blur(8px);
   -webkit-backdrop-filter: blur(8px);
 
-  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  border-bottom: 1px solid var(--cor-rgba-fraca);
   z-index: 1000;
 }
 
@@ -120,6 +147,70 @@ button {
   gap: var(--space-md);
 }
 
+/*CHECKBOX DE TEMA ROUBADA DO UIVERSE*/
+#theme-toggle {
+  --toggle-size: 8px;
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  appearance: none;
+  width: 6.25em;
+  height: 3.125em;
+  background: -webkit-gradient(
+      linear,
+      left top,
+      right top,
+      color-stop(50%, #efefef),
+      color-stop(50%, #2a2a2a)
+    )
+    no-repeat;
+  background: -o-linear-gradient(left, #efefef 50%, #2a2a2a 50%) no-repeat;
+  background: linear-gradient(to right, #efefef 50%, #2a2a2a 50%) no-repeat;
+  background-size: 205%;
+  background-position: 0;
+  -webkit-transition: 0.4s;
+  -o-transition: 0.4s;
+  transition: 0.4s;
+  border-radius: 99em;
+  position: relative;
+  cursor: pointer;
+  font-size: var(--toggle-size);
+  margin-left: var(--space-md);
+}
+
+#theme-toggle::before {
+  content: "";
+  width: 2.25em;
+  height: 2.25em;
+  position: absolute;
+  top: 0.438em;
+  left: 0.438em;
+  background: -webkit-gradient(
+      linear,
+      left top,
+      right top,
+      color-stop(50%, #efefef),
+      color-stop(50%, #2a2a2a)
+    )
+    no-repeat;
+  background: -o-linear-gradient(left, #efefef 50%, #2a2a2a 50%) no-repeat;
+  background: linear-gradient(to right, #efefef 50%, #2a2a2a 50%) no-repeat;
+  background-size: 205%;
+  background-position: 100%;
+  border-radius: 50%;
+  -webkit-transition: 0.4s;
+  -o-transition: 0.4s;
+  transition: 0.4s;
+}
+
+#theme-toggle:checked::before {
+  left: calc(100% - 2.25em - 0.438em);
+  background-position: 0;
+}
+
+#theme-toggle:checked {
+  background-position: 100%;
+}
+
 /*ÁREA DO HERO*/
 #hero {
   display: flex;
@@ -127,7 +218,7 @@ button {
   align-items: center;
   justify-content: center;
 
-  min-height: 500px;
+  min-height: 100vh;
 
   text-align: center;
 
@@ -136,13 +227,13 @@ button {
   background-image:
     radial-gradient(
       circle,
-      rgba(255, 255, 255, 0.035) 0%,
+      var(--cor-rgba-forte) 0%,
       transparent 45%,
-      rgba(255, 255, 255, 0.04) 50%,
+      var(--cor-rgba-forte) 50%,
       transparent 70%
     ),
-    linear-gradient(rgba(255, 255, 255, 0.02) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(255, 255, 255, 0.02) 1px, transparent 1px);
+    linear-gradient(var(--cor-rgba-grid) 1px, transparent 1px),
+    linear-gradient(90deg, var(--cor-rgba-grid) 1px, transparent 1px);
 
   background-size:
     clamp(400px, 50vh, 700px) clamp(400px, 50vh, 700px),
@@ -152,6 +243,8 @@ button {
   background-position: center, center, center;
 
   background-repeat: no-repeat, repeat, repeat;
+
+  border-bottom: 1px solid var(--cor-destaque);
 }
 
 .hero-text p {
@@ -202,7 +295,7 @@ button {
   margin: var(--space-xs);
   padding: var(--space-sm);
 
-  background-color: rgba(20, 20, 20, 0.4);
+  background-color: var(--cor-rgba-grid);
   backdrop-filter: blur(8px);
   -webkit-backdrop-filter: blur(8px);
   color: var(--cor-subtitulos);
@@ -255,11 +348,13 @@ button {
 #projects {
   display: flex;
   flex-direction: column;
+  justify-content: center;
 
   padding: var(--space-xl);
+  min-height: 100vh;
 
   background-color: var(--cor-base);
-  border-top: 1px solid var(--cor-fundos);
+  border-bottom: 1px solid var(--cor-destaque);
 }
 
 .projects-title {
@@ -372,10 +467,10 @@ button {
 
   border-radius: var(--space-xs);
 
-  white-space: nowarp;
+  white-space: nowrap;
 }
 
-.tecnologys {
+.tecnologies {
   display: flex;
   gap: var(--space-xs);
 }
@@ -398,8 +493,10 @@ button {
   justify-content: space-between;
 
   padding: var(--space-xl);
+  min-height: 100vh;
 
   background-color: var(--cor-base);
+  border-bottom: 1px solid var(--cor-destaque);
 }
 
 #info-text-area {
@@ -533,10 +630,13 @@ button {
 #contacts {
   display: flex;
   flex-direction: column;
+  justify-content: center;
 
   padding: var(--space-xl);
+  min-height: 100vh;
 
   background-color: var(--cor-base);
+  border-bottom: 1px solid var(--cor-destaque);
 }
 
 #contacts-text-area {
@@ -586,6 +686,10 @@ button {
   border-radius: var(--space-xs);
 }
 
+.mail-icon {
+  color: var(--cor-email);
+}
+
 #contacts-mail-area {
   display: flex;
   flex-direction: column;
@@ -599,25 +703,31 @@ button {
 
 .contacts-top-area {
   display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: var(--space-sm);
-
+  gap: var(--space-md);
   margin: var(--space-md) 0;
 }
 
 .contacts-top-area input {
+  flex: 1;
+  width: 100%;
   padding: 20px;
-  width: 50%;
 
   color: var(--cor-texto);
 }
 
 .main-input {
-  padding: var(--space-md);
-  padding-bottom: 100px;
+  padding: 20px;
 
-  color: var(--cor-texto);
+  width: 100%;
+  min-width: 200px;
+  min-height: 200px;
+
+  background-color: var(--cor-fundos);
+  color: var(--cor-base);
+  border: 1px solid var(--cor-destaque);
+  border-radius: var(--space-xs);
+
+  resize: none;
 }
 
 .contacts-mail-btn {
