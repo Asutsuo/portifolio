@@ -771,7 +771,7 @@ button {
 }
 
 /*RESPONSIVIDADE E MEDIA QUERIES*/
-@media (max-width: 900px) {
+@media (min-width: 400px) and (max-width: 900px) {
   html {
     font-size: 70%;
   }
@@ -782,5 +782,27 @@ button {
 
   #theme-toggle {
     --toggle-size: 4px;
+  }
+}
+
+@media (max-width: 399px) {
+  html {
+    font-size: 70%;
+  }
+
+  #info-text-area {
+    max-width: 100vw;
+  }
+
+  #theme-toggle {
+    --toggle-size: 3px;
+  }
+
+  .navbar {
+    font-size: 65%;
+  }
+
+  .title {
+    font-size: 65%;
   }
 }
