@@ -40,3 +40,39 @@ themeToggle.addEventListener("change", () => {
   const atual: any = root.getAttribute("data-theme");
   setTheme(atual === "light" ? "dark" : "light");
 });
+
+//LÓGICA DO FORMULÁRIO DE EMAIL (DECIDI USAR MAILTO)
+function enviarEmail(event: any) {
+  event.preventDefault();
+
+  const nomeInput = document.querySelector<HTMLInputElement>("#nome");
+  const emailInput = document.querySelector<HTMLInputElement>("#email");
+  const mensagemInput = document.querySelector<HTMLInputElement>("#mensagem");
+
+  let nome: string = "";
+  let email: string = "";
+  let mensagem: string = "";
+
+  if (nomeInput) {
+    nome = nomeInput.value;
+  }
+
+  if (emailInput) {
+    email = emailInput.value;
+  }
+
+  if (mensagemInput) {
+    mensagem = mensagemInput.value;
+  }
+
+  const assunto = encodeURIComponent("Nova proposta de " + nome);
+
+  const corpo = encodeURIComponent(
+    `Nome: ${nome}
+    Email: ${email}
+    
+    Projeto: ${mensagem}`,
+  );
+
+  window.location.href = `mailto:danielgomes132005@gmail.com?subject=${assunto}&body=${corpo}`;
+}

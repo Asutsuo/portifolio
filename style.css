@@ -141,6 +141,7 @@ button {
 
 .navbar {
   display: flex;
+  align-items: center;
   color: var(--cor-texto);
   font-size: var(--subtitulo);
   margin: var(--space-xs);
@@ -149,7 +150,7 @@ button {
 
 /*CHECKBOX DE TEMA ROUBADA DO UIVERSE*/
 #theme-toggle {
-  --toggle-size: 8px;
+  --toggle-size: 6px;
   -webkit-appearance: none;
   -moz-appearance: none;
   appearance: none;
@@ -383,7 +384,10 @@ button {
 }
 
 .projects-btn-area {
+  display: flex;
+  flex-wrap: wrap;
   margin: var(--space-md);
+  gap: var(--space-xs);
 }
 
 .projects-btn-area button {
@@ -490,7 +494,7 @@ button {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  justify-content: space-between;
+  justify-content: space-around;
 
   padding: var(--space-xl);
   min-height: 100vh;
@@ -501,8 +505,7 @@ button {
 
 #info-text-area {
   margin: var(--space-md);
-
-  width: 50%;
+  max-width: 50vw;
 }
 
 #info-text-area .subtitle {
@@ -577,13 +580,12 @@ button {
 
 /*GRID DA SEÇÃO 'INFO'*/
 #info-grid {
+  padding: 20px;
   display: grid;
-  grid-template-columns: repeat(2, minmax(100px, 250px));
-  grid-template-rows: repeat(2, minmax(100px, 250px));
-  gap: 15px;
+  grid-template-columns: repeat(2, minmax(100px, 200px));
+  grid-template-rows: repeat(2, minmax(100px, 200px));
+  gap: var(--space-md);
   justify-content: center;
-
-  margin: var(--space-md);
 }
 
 #info-grid p {
@@ -723,7 +725,7 @@ button {
   min-height: 200px;
 
   background-color: var(--cor-fundos);
-  color: var(--cor-base);
+  color: var(--cor-principal);
   border: 1px solid var(--cor-destaque);
   border-radius: var(--space-xs);
 
@@ -737,6 +739,10 @@ button {
 
   margin-top: var(--space-md);
   padding: var(--space-sm) 0;
+}
+
+.contacts-mail-btn .icon {
+  color: var(--cor-principal);
 }
 
 .contacts-mail-btn button {
@@ -762,4 +768,19 @@ button {
 
 #footer p {
   color: var(--cor-subtitulos);
+}
+
+/*RESPONSIVIDADE E MEDIA QUERIES*/
+@media (max-width: 900px) {
+  html {
+    font-size: 70%;
+  }
+
+  #info-text-area {
+    max-width: 100vw;
+  }
+
+  #theme-toggle {
+    --toggle-size: 4px;
+  }
 }

@@ -236,30 +236,46 @@
 
         <div id="contacts-social-media">
           <div class="contacts-social">
-            <div class="contact-icon">
+            <a
+              href="https://github.com/Asutsuo/Asutsuo"
+              target="_blank"
+              class="contact-icon"
+            >
               <img class="icon" src="Assets/icons/github.svg" alt="github" />
-            </div>
+            </a>
             <p>GitHub</p>
           </div>
 
           <div class="contacts-social">
-            <div class="contact-icon">
+            <a
+              href="https://www.linkedin.com/in/daniel-gomes-06930b3b5/"
+              target="_blank"
+              class="contact-icon"
+            >
               <img class="icon" src="Assets/icons/linkedIn.svg" alt="" />
-            </div>
+            </a>
             <p>LinkedIn</p>
           </div>
 
           <div class="contacts-social">
-            <div class="contact-icon">
+            <a
+              href="https://wa.me/5521997486823?text=Olá,%20vim%20pelo%20seu%20portfólio."
+              target="_blank"
+              class="contact-icon"
+            >
               <img class="icon" src="Assets/icons/whatsapp.svg" alt="" />
-            </div>
+            </a>
             <p>Whatsapp</p>
           </div>
 
           <div class="contacts-social">
-            <div class="contact-icon">
+            <a
+              href="mailto:danielgomes132005@gmail.com"
+              target="_blank"
+              class="contact-icon"
+            >
               <i class="icon mail-icon" data-lucide="mail"></i>
-            </div>
+            </a>
             <p>Email</p>
           </div>
         </div>
@@ -267,18 +283,19 @@
 
       <form id="contacts-mail-area">
         <div class="contacts-top-area">
-          <input type="text" placeholder="Seu nome" />
-          <input type="text" placeholder="seu@email.com" />
+          <input id="nome" type="text" placeholder="Seu nome" />
+          <input id="email" type="text" placeholder="seu@email.com" />
         </div>
 
         <textarea
+          id="mensagem"
           placeholder="Descreva seu projeto ou proposta..."
           name="area de texto"
           class="main-input"
         ></textarea>
 
         <div class="contacts-mail-btn">
-          <button>
+          <button type="submit">
             Enviar mensagem <i class="icon" data-lucide="move-right"></i>
           </button>
         </div>
